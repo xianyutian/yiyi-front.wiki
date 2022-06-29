@@ -71,24 +71,24 @@ Welcome to the yiyi-front wiki!
   "itemList": [
     {
       "itemName": "礼服A-01",
-      " price": 150,
+      " rice": 150,
       "url": "../assert/img/xxx.png",
       "description": "男款均码,适合较为庄重的场合",
       "inventory": 6
     },
     {
-      "itemName (copy)": "礼服B-01",
-      " price (copy)": 120,
-      "url (copy)": "../assert/img/xxx.png",
-      "description (copy)": "女款均码,适合较为庄重的场合",
-      "inventory (copy)": 10
+      "itemName": "礼服B-01",
+      " price": 120,
+      "url": "../assert/img/xxx.png",
+      "description": "女款均码,适合较为庄重的场合",
+      "inventory": 10
     },
     {
       "itemName (copy)": "汉服B-02",
-      " price (copy)": 80,
-      "url (copy)": "../assert/img/xxx.png",
-      "description (copy)": "女款均码,丝绸材质",
-      "inventory (copy)": 6
+      "price": 80,
+      "url": "../assert/img/xxx.png",
+      "description": "女款均码,丝绸材质",
+      "inventory": 6
     }
   ],
   "status": 200
