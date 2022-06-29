@@ -1,5 +1,11 @@
 Welcome to the yiyi-front wiki!
 
+**说明**
+```
+1. 为了统一,GET方法我也写了requestBody,前端直接把参数拼在url后面
+2. 所有的response都必须有一个status状态码,200代表请求成功,请求失败的状态码从201开始,具体哪个代表什么后端怎么方便怎么来
+```
+
 ***
 ## 登陆
 
