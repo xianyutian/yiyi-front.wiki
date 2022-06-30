@@ -35,7 +35,7 @@ Welcome to the yiyi-front wiki!
 ```
 {
   "uid": "12345678",
-  "status": "200",
+  "status": 200,
   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"
 }
 ```
@@ -57,7 +57,7 @@ Welcome to the yiyi-front wiki!
 ```
 {
   "uid": "12345678",
-  "status": "200",
+  "status": 200,
   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"
 }
 ```
@@ -91,10 +91,10 @@ Welcome to the yiyi-front wiki!
       "itemId": "汉服A-01",
       "itemName": "中国风汉服",
       "classify": "A-1",  // 所属的类别
-      "price": "125",
+      "price": 125,
       "description": "中国风白菜春夏新款日常，齐胸襦裙套装",
       "url": "../assert/img/xxx.png",
-      "inventory": "1000" 
+      "inventory": 1000 
     }
   ],
   "status": 200
@@ -189,10 +189,10 @@ uid可能是null
       "itemId": "汉服A-01",
       "itemName": "中国风汉服",
       "classify": "A-1",  // 所属的类别
-      "price": "125",
+      "price": 125,
       "description": "中国风白菜春夏新款日常，齐胸襦裙套装",
       "url": "../assert/img/xxx.png",
-      "inventory": "1000"   
+      "inventory": 1000   
     },
     {
       "itemId": "礼服A-01",
@@ -201,7 +201,7 @@ uid可能是null
       "price": "250",
       "description": "2022最新款，超仙，高级小众",
       "url": "../assert/img/xxx.png",
-      "inventory": "1000"   
+      "inventory": 1000 
     }
   ],
   "status": 200
@@ -231,19 +231,19 @@ uid可能是null
       "itemId": "礼服A-01",
       "itemName": "伴娘礼服夏季2022新款",
       "classify": "A-1",  // 所属的类别
-      "price": "250",
+      "price": 250,
       "description": "2022最新款，超仙，高级小众",
       "url": "../assert/img/xxx.png",
-      "inventory": "1000"   
+      "inventory": 1000  
     },
     {
       "itemId": "汉服A-01",
       "itemName": "中国风汉服",
       "classify": "A-1",  // 所属的类别
-      "price": "125",
+      "price": 125,
       "description": "中国风白菜春夏新款日常，齐胸襦裙套装",
       "url": "../assert/img/xxx.png",
-      "inventory": "1000"  
+      "inventory": 1000 
     },
     {
       "itemId": "汉服B-02",
