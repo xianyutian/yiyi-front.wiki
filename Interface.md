@@ -79,25 +79,22 @@ Welcome to the yiyi-front wiki!
 {
   "itemList": [
     {
-      "itemName": "礼服A-01",
-      " rice": 150,
+      "itemId": "礼服A-01",
+      "itemName": "礼服夏季2022新款",
+      "classify": "A-1",
+      "price": 150,
       "url": "../assert/img/xxx.png",
       "description": "男款均码,适合较为庄重的场合",
       "inventory": 6
     },
     {
-      "itemName": "礼服B-01",
-      " price": 120,
+      "itemId": "汉服A-01",
+      "itemName": "中国风汉服",
+      "classify": "A-1",  // 所属的类别
+      "price": "125",
+      "description": "中国风白菜春夏新款日常，齐胸襦裙套装",
       "url": "../assert/img/xxx.png",
-      "description": "女款均码,适合较为庄重的场合",
-      "inventory": 10
-    },
-    {
-      "itemName (copy)": "汉服B-02",
-      "price": 80,
-      "url": "../assert/img/xxx.png",
-      "description": "女款均码,丝绸材质",
-      "inventory": 6
+      "inventory": "1000" 
     }
   ],
   "status": 200
@@ -189,25 +186,22 @@ uid可能是null
 {
   "itemList": [
     {
-      "itemName": "礼服A-01",
-      " rice": 150,
+      "itemId": "汉服A-01",
+      "itemName": "中国风汉服",
+      "classify": "A-1",  // 所属的类别
+      "price": "125",
+      "description": "中国风白菜春夏新款日常，齐胸襦裙套装",
       "url": "../assert/img/xxx.png",
-      "description": "男款均码,适合较为庄重的场合",
-      "inventory": 6
+      "inventory": "1000"   
     },
     {
-      "itemName": "礼服B-01",
-      " price": 120,
+      "itemId": "礼服A-01",
+      "itemName": "伴娘礼服夏季2022新款",
+      "classify": "A-1",  // 所属的类别
+      "price": "250",
+      "description": "2022最新款，超仙，高级小众",
       "url": "../assert/img/xxx.png",
-      "description": "女款均码,适合较为庄重的场合",
-      "inventory": 10
-    },
-    {
-      "itemName (copy)": "汉服B-02",
-      "price": 80,
-      "url": "../assert/img/xxx.png",
-      "description": "女款均码,丝绸材质",
-      "inventory": 6
+      "inventory": "1000"   
     }
   ],
   "status": 200
@@ -234,24 +228,29 @@ uid可能是null
 {
   "itemList": [
     {
-      "itemName": "礼服A-01",
-      " rice": 150,
+      "itemId": "礼服A-01",
+      "itemName": "伴娘礼服夏季2022新款",
+      "classify": "A-1",  // 所属的类别
+      "price": "250",
+      "description": "2022最新款，超仙，高级小众",
       "url": "../assert/img/xxx.png",
-      "description": "男款均码,适合较为庄重的场合",
-      "inventory": 6
+      "inventory": "1000"   
     },
     {
-      "itemName": "礼服B-01",
-      " price": 120,
+      "itemId": "汉服A-01",
+      "itemName": "中国风汉服",
+      "classify": "A-1",  // 所属的类别
+      "price": "125",
+      "description": "中国风白菜春夏新款日常，齐胸襦裙套装",
       "url": "../assert/img/xxx.png",
-      "description": "女款均码,适合较为庄重的场合",
-      "inventory": 10
+      "inventory": "1000"  
     },
     {
-      "itemName (copy)": "汉服B-02",
+      "itemId": "汉服B-02",
+      "itemName": "花神记汉元素齐胸汉服",
       "price": 80,
       "url": "../assert/img/xxx.png",
-      "description": "女款均码,丝绸材质",
+      "description": "原创汉元素飘逸仙女群",
       "inventory": 6
     }
   ],
@@ -278,7 +277,7 @@ uid可能是null
 ```
 {
   "uid": "12345678",
-  "itemId": "1234567890"
+  "itemId": "汉服A-01"
 }
 ```
 > response:
