@@ -345,23 +345,20 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 
 
 
-## 租赁商品
+## 租赁商品(直接下单)
 
-**/user/order**
+**/business/order**
 
 > method: post
 >
 > requestHead:
-
 ```
 {
-"token":
-"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"
+  "Authorization: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"
 }
 ```
 
 > requestBody:
-
 ```
 {
     "uid": "12345678",
@@ -380,8 +377,7 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
                 "num": 1
             }
         ]
-    },
-    "status": 200
+    }
 }
 ```
 
