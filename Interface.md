@@ -7,7 +7,13 @@ Welcome to the yiyi-front wiki!
 3. 所有的response都必须有一个status状态码,200代表请求成功,请求失败的状态码从201开始,具体哪个代表什么后端怎么方便怎么来,目前已经确定的状态:
 ```
 200: 请求成功
-201: 用户名重复
+999: 后端错误，操作失败
+1000: 密码错误
+1001: 用户名不存在
+1002: 请求参数错误
+1003: 未携带token，没有权限
+1004: token校验失败
+1005: 用户名重复
 202: 添加重复的物品到收藏夹
 203：归还商品失败，归还逾期，需要交费
 204：插入异常（一般不会出现）
@@ -19,7 +25,7 @@ Welcome to the yiyi-front wiki!
 ***
 ## 登陆
 
-**/user/login**
+**/auth/token**
 
 > method:post
 
@@ -35,16 +41,22 @@ Welcome to the yiyi-front wiki!
 > response:
 ```
 {
-  "uid": "12345678",
-  "status": 200,
-  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"
+  "code": 200,
+  "msg": 请求成功,
+  "data":{
+       "uid": "12345678",
+       "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"
+  }
 }
+uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面一些请求需要使用uid而不是username
 ```
 
 ***
 ## 注册
 
-**/user/register**
+**/users/register**
+
+> method:post
 
 > requestBody:
 ```
@@ -57,16 +69,15 @@ Welcome to the yiyi-front wiki!
 > response:
 ```
 {
-  "uid": "12345678",
-  "status": 200,
-  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"
+  "code": 200,
+  "msg": 请求成功
 }
 ```
 
 ***
 ## 搜索商品
 
-**/search**
+**/items/search**
 
 > requestBody:
 ```
@@ -78,7 +89,9 @@ Welcome to the yiyi-front wiki!
 > response:
 ```
 {
-  "itemList": [
+  "code": 200,
+  "msg": 请求成功,
+  "data": [
     {
       "itemId": "礼服A-01",
       "itemName": "礼服夏季2022新款",
@@ -97,37 +110,31 @@ Welcome to the yiyi-front wiki!
       "url": "../assert/img/xxx.png",
       "inventory": 1000 
     }
-  ],
-  "status": 200
+  ]
 }
 ```
 
 ***
 ## 检查用户名是否存在
 
-**/usre/check**
+**/users/check/{username}**
 
 > method:get
-
-> requestBody:
-```
-{
-  "username": "tension"
-}
-```
 
 > response:
 
 > success:
 ```
 {
-  "status": 200
+  "code": 200,
+  "msg": 请求成功(指用户名不重复)
 }
 ```
 > fail
 ```
 {
-  "status": 201
+  "code": 1005,
+  "msg": 用户名已存在
 }
 ```
 
@@ -135,29 +142,29 @@ Welcome to the yiyi-front wiki!
 
 ## 查看个人中心
 
-**/user**
+**/users/{uid}**
 
 > method: get
 
 > requestHead:
 ```
 {
-  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"
-}
-```
-> requestBody:
-```
-{
-  "uid": "1234567"
+  "Authorization": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"
 }
 ```
 > response:
 ```
 {
-  "username": "tension",
-  "password": "123456",
-  "address": "xxx",
-  "status:: 200
+  "code":200,
+  "msg": 请求成功,
+  "data": {
+       "uid": xxx,
+       "username": xxx,
+       "password": xxx,
+       "address": xxx,
+       "status": xxx,
+       "favoritesId": xxx
+   }
 }
 ```
 
@@ -165,14 +172,14 @@ Welcome to the yiyi-front wiki!
 
 ## 点击收藏夹(显示已经收藏的商品)
 
-**/user/favourite**
+**/users/favourite**
 
 > method: get
 
 > requestHead:
 ```
 {
-  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"
+  "Authorization": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"
 }
 ```
 > requestBody:
@@ -180,12 +187,13 @@ Welcome to the yiyi-front wiki!
 {
   "uid": "12345678"
 }
-uid可能是null
 ```
 > response:
 ```
 {
-  "itemList": [
+  "code":200,
+  "msg": 请求成功,
+  "data": [
     {
       "itemId": "汉服A-01",
       "itemName": "中国风汉服",
@@ -204,8 +212,7 @@ uid可能是null
       "url": "../assert/img/xxx.png",
       "inventory": 1000 
     }
-  ],
-  "status": 200
+  ]
 }
 ```
 
@@ -214,20 +221,16 @@ uid可能是null
 
 ## 分类索引(一个大类下面有很多商品)
 
-**/classifies/classify**
+**/items/{classify}**
 
 > method: get
 
-> requestBody:
-```
-{
-  "classify": "西装"
-}
-```
 > response:
 ```
 {
-  "itemList": [
+  "code":200,
+  "msg": 请求成功,
+  "data": [
     {
       "itemId": "礼服A-01",
       "itemName": "伴娘礼服夏季2022新款",
@@ -254,8 +257,7 @@ uid可能是null
       "description": "原创汉元素飘逸仙女群",
       "inventory": 6
     }
-  ],
-  "status": 200
+  ]
 }
 ```
 
@@ -263,14 +265,14 @@ uid可能是null
 
 ## 点击收藏(将某商品加入到收藏夹)
 
-**/user/favourite**
+**/users/favourite**
 
 > method: post
 
 > requestHead:
 ```
 {
-  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"
+  "Authorization": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"
 }
 ```
 > requestBody
@@ -282,16 +284,19 @@ uid可能是null
 }
 ```
 > response:
+>
 > success:
 ```
 {
-  "status": 200
+  "code": 200,
+  "msg": 请求成功
 }
 ```
 > fail
 ```
 {
-  "status": 202
+  "code":999,
+  "msg": 后端错误,操作失败
 }
 ```
 
@@ -299,18 +304,16 @@ uid可能是null
 
 ## 取消收藏商品
 
-**/user/favourite**
+**/users/favourite**
 
 > method: delete
 >
 > requestHead:
-
 ```
 {
-  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"
+  "Authorization: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"
 }
 ```
-
 > requestBody:
 
 ```
@@ -319,22 +322,22 @@ uid可能是null
     "itemId": "汉服A-01"
 }
 ```
-
 > response:
->
+
 > success:
 
 ```
 {
-    "status": 200
+    "code": 200,
+    "msg": 请求成功
 }
 ```
-
 > fail:
 
 ```
 {
-    "status": 206
+    "code":999,
+    "msg": 后端错误，操作失败
 }
 ```
 
