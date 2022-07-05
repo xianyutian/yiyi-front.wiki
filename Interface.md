@@ -445,7 +445,7 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 ```
 
 ## 商品添加购物车
-**/business/{username}/cart/{itemId}**
+**/business/cart/{itemId}**
 
 > method: post
 
@@ -492,7 +492,7 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 *****
 
 ## 修改购物车信息
-**/business/{username}/cart/**
+**/business/cart/**
 
 > method: put
 
@@ -507,6 +507,7 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 {
   "itemId": "1-1",
   "num":1
+  "days":10
 }
 ```
 > response:
@@ -538,7 +539,7 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 *****
 
 ## 取消购物车商品
-**/business/{username}/cart/{itemId}**
+**/business/cart/{itemId}**
 
 > method: delete
 
@@ -567,7 +568,7 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 *****
 
 ## 获取用户购物车
-**/business/{username}/cart/**
+**/business/cart/**
 
 > method: get
 
@@ -606,7 +607,7 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 *****
 
 ## 购物车下单
-**/business/{username}/cart/order**
+**/business/cart/order**
 
 > method: post
 
@@ -619,6 +620,7 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 > requestBody:
 ```
 {
+        "uid":123456
         "timestamp": "2022-06-30 14:17",
         "address": "湖南省长沙市岳麓区中南大学南五舍",
         "itemList": [
@@ -704,7 +706,7 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 
 ## 查看用户所有订单
 
-**/users/{username}/order**
+**/users/order**
 
 > method: get
 >
