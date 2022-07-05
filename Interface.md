@@ -167,14 +167,12 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
    }
 }
 ```
-
 ***
+## 修改个人信息
 
-## 点击收藏夹(显示已经收藏的商品)
+**/users/update**
 
-**/users/favourite**
-
-> method: get
+> method: put
 
 > requestHead:
 ```
@@ -185,7 +183,43 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 > requestBody:
 ```
 {
-  "uid": "12345678"
+  "uid": "",
+  "username": "xxx",
+  "password": "",
+  "address": "xxx",
+  "status": "",
+  "favoritesId":"xxx"
+}
+```
+> response:
+
+> success:
+```
+{
+  "code": 200,
+  "msg": 请求成功
+}
+```
+> fail
+```
+{
+  "code": 999,
+  "msg": 后端错误，操作失败
+}
+```
+
+***
+
+## 点击收藏夹(显示已经收藏的商品)
+
+**/users/favourite/{uid}**
+
+> method: get
+
+> requestHead:
+```
+{
+  "Authorization": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"
 }
 ```
 > response:
@@ -311,7 +345,7 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 > requestHead:
 ```
 {
-  "Authorization: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"
+  "Authorization": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"
 }
 ```
 > requestBody:
@@ -340,8 +374,48 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
     "msg": 后端错误，操作失败
 }
 ```
+***
+## 查看历史浏览足迹
 
+**/users/history/{uid}**
 
+>method: get
+
+> requestHead:
+```
+{
+  "Authorization": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"
+}
+```
+> response:
+```
+{
+  "code":200,
+  "msg": 请求成功,
+  "data": [
+    {
+      "itemId": "汉服A-01",
+      "itemName": "中国风汉服",
+      "classify": "A-1",  // 所属的类别
+      "price": 125,
+      "description": "中国风白菜春夏新款日常，齐胸襦裙套装",
+      "url": "../assert/img/xxx.png",
+      "inventory": 1000   
+    },
+    {
+      "itemId": "礼服A-01",
+      "itemName": "伴娘礼服夏季2022新款",
+      "classify": "A-1",  // 所属的类别
+      "price": "250",
+      "description": "2022最新款，超仙，高级小众",
+      "url": "../assert/img/xxx.png",
+      "inventory": 1000 
+    }
+  ]
+}
+```
+
+***
 ## 租赁商品(直接下单)
 
 **/business/order**
