@@ -358,10 +358,6 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 > requestBody:
 ```
 {
-    "code": 200,
-    "msg": 请求成功
-    "data":[
-     {
         "uid": "12345678",
         "order":{
             "timestamp": "2022-06-30 14:17",
@@ -414,7 +410,7 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 
 ```
 {
-    "token":
+    "Authorization":
 "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"
 }
 ```
@@ -423,15 +419,8 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 
 ```
 {
-    "code": 200,
-    "msg": 请求成功,
-    "data":[
-      {
         "uid": "123456",
         "itemId": "礼服B-01"
-      }
-    ]
-
 }
 ```
 
@@ -466,6 +455,14 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
   "Authorization": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"
 }
 ```
+> requestBody:
+
+```
+{
+  "num": "1",
+  "days": "10"
+}
+```
 > response:
 >
 > success:
@@ -480,6 +477,7 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
       "timestamp":2022-07-01 20:00:00
       "price":1
       "num":1
+      "days":10
     }
   ]
 }
@@ -507,14 +505,8 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 > requestBody:
 ```
 {
-    "code": 200,
-    "msg": 请求成功
-    "data":[
-     {
-        "itemId": "1-1",
-        "num":1
-     }
-   ]
+  "itemId": "1-1",
+  "num":1
 }
 ```
 > response:
@@ -531,6 +523,7 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
       "timestamp":2022-07-01 20:00:00
       "price":1
       "num":1
+      "days":10
     }
   ]
 }
@@ -598,6 +591,7 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
       "timestamp":2022-07-01 20:00:00
       "price":1
       "num":1
+      "days":10
     }
   ]
 }
@@ -625,10 +619,6 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 > requestBody:
 ```
 {
-    "code": 200,
-    "msg": 请求成功
-    "data":[
-     {
         "timestamp": "2022-06-30 14:17",
         "address": "湖南省长沙市岳麓区中南大学南五舍",
         "itemList": [
@@ -643,8 +633,6 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
              "num": 1
           }
         ]
-     }
-   ]
 }
 ```
 > response:
@@ -661,6 +649,7 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
       "timestamp":2022-07-01 20:00:00
       "price":1
       "num":1
+      "days":10
     }
   ]
 }
@@ -689,14 +678,8 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 > requestBody:
 ```
 {
-    "code": 200,
-    "msg": 请求成功
-    "data":[
-     {
-        "uid": "12345678",
-        "orderId":123456
-     }
-   ]
+  "uid": "12345678",
+  "orderId":123456
 }
 ```
 
@@ -730,7 +713,7 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 
 ```
 {
-    "token":
+    "Authorization":
 "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"
 }
 ```
