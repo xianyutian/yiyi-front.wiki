@@ -361,23 +361,29 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 > requestBody:
 ```
 {
-    "uid": "12345678",
-    "order":{
-        "timestamp": "2022-06-30 14:17",
-        "address": "湖南省长沙市岳麓区中南大学南五舍",
-        "itemList": [
-            {
+    "code": 200,
+    "msg": 请求成功
+    "data":[
+     {
+        "uid": "12345678",
+        "order":{
+            "timestamp": "2022-06-30 14:17",
+            "address": "湖南省长沙市岳麓区中南大学南五舍",
+            "itemList": [
+              {
                 "itemId": "礼服B-01",
                 "days": 28,       // 租赁了多少天
                 "num": 1          // 租了多少件
-            },
-            {
+              },
+              {
                 "itemId": "汉服B-02",
                 "days": 7,
                 "num": 1
-            }
-        ]
-    }
+              }
+            ]
+        }
+     }
+   ]
 }
 ```
 
@@ -387,7 +393,8 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 
 ```
 {
-    "status": 200
+    "code": 200,
+    "msg": 请求成功
 }
 ```
 
@@ -395,13 +402,14 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 
 ```
 {
-    "status": 204
+    "code":999,
+    "msg": 后端错误，操作失败
 }
 ```
 
 ## 归还商品 (需要后台管理手动确认收到归还商品)
 
-**/user/order/return**
+**/business/order/return**
 
 > method: post
 >
@@ -429,7 +437,8 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 
 ```
 {
-    "status": 200
+    "code": 200,
+    "msg": 请求成功
 }
 ```
 
@@ -437,7 +446,147 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 
 ```
 {
-    "status": 203
+    "code": 203
+    "msg":归还商品失败，归还逾期，需要交费
+}
+```
+
+## 商品添加购物车
+**/business/cart**
+
+> method: post
+
+> requestHead:
+```
+{
+  "Authorization": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"
+}
+```
+> requestBody
+
+```
+{
+    "code": 200,
+    "msg": 请求成功
+    "data":[
+        "uid": "12345678",
+        "itemId": "汉服A-01"
+        "num":1
+    ]
+ 
+}
+```
+> response:
+>
+> success:
+```
+{
+  "code": 200,
+  "msg": 请求成功
+  "data":[
+    { 
+      "uid":123456
+      "itemId":1-1
+      "timestamp":2022-07-01 20:00:00
+      "price":1
+      "num":1
+    }
+  ]
+}
+```
+> fail
+```
+{
+  "code":999,
+  "msg": 后端错误,操作失败
+}
+```
+*****
+
+## 取消购物车
+**/business/cart**
+
+> method: delete
+
+> requestHead:
+```
+{
+  "Authorization": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"
+}
+```
+> requestBody
+
+```
+{
+    "code": 200,
+    "msg": 请求成功
+    "data":[
+        "uid": "12345678",
+        "itemId": "汉服A-01"
+    ]
+ 
+}
+```
+> response:
+>
+> success:
+```
+{
+  "code": 200,
+  "msg": 请求成功
+}
+```
+> fail
+```
+{
+  "code":999,
+  "msg": 后端错误,操作失败
+}
+```
+*****
+
+## 租赁支付
+**/business/order/pay**
+> method: post
+>
+> requestHead:
+```
+{
+  "Authorization: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"
+}
+```
+
+> requestBody:
+```
+{
+    "code": 200,
+    "msg": 请求成功
+    "data":[
+     {
+        "uid": "12345678",
+        "orderId":123456
+     }
+   ]
+}
+```
+
+> responseBody:
+>
+> success:
+
+```
+{
+    "code": 200,
+    "msg": 请求成功
+}
+```
+
+> fail:
+
+```
+{
+    "code":999,
+    "msg": 后端错误，操作失败
 }
 ```
 
@@ -460,66 +609,64 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 
 ```
 {
-    "uid": "123456"
+    "code": 200,
+    "msg": 请求成功
+    "data":[
+     {
+       "uid": "123456"
+     }
+    ]
 }
 ```
 
 > responseBody:
->
-> success:
 
 ```
 {
-    "orders": [
+    "code": 200,
+    "msg": 请求成功,
+    "data": [
         {
-            "orderId": "1001",    // varchar类型，不是int
-            "status": "done",     // 表示订单各商品全部都完成，这里status的取值和含义由后端自己定
-            "uid": "12345678",   // 这一项可有可无，如果是把order对象直接丢进来的话会有这项
-            "address": "湖南省长沙市岳麓区中南大学南五舍",
-            "timestamp": "2022-06-30 15:01",   // 下单时间
-            "itemList":[
+          "orderId": "1001",    // varchar类型，不是int
+          "status": "done",     // 表示订单各商品全部都完成，这里status的取值和含义由后端自己定
+          "uid": "12345678",   // 这一项可有可无，如果是把order对象直接丢进来的话会有这项
+          "address": "湖南省长沙市岳麓区中南大学南五舍",
+          "timestamp": "2022-06-30 15:01",   // 下单时间
+          "itemList":[
+            {
+               "item":[
                 {
-                    "item":{
-                        "itemId": "礼服A-01",
-                        "itemName": "伴娘礼服夏季2022新款",
-                        "classify": "A-1",  // 所属的类别
-                        "price": 250,
-                        "description": "2022最新款，超仙，高级小众",
-                        "url": "../assert/img/xxx.png",
-                        "inventory": 1000   //可有可无
-                    },
-                    "status": "done",
-                    "days": 28,
-                    "num": 1
+                   "itemId": "礼服A-01",
+                   "itemName": "伴娘礼服夏季2022新款",
+                   "classify": "A-1",  // 所属的类别
+                   "price": 250,
+                   "description": "2022最新款，超仙，高级小众",
+                   "url": "../assert/img/xxx.png",
+                   "inventory": 1000   //可有可无
+                 },
+                 "status": "done",
+                 "days": 28,
+                 "num": 1
                 },    // 一个租赁商品相关信息
                 {
-                    
-                    "item":{
-                        "itemId": "汉服A-01",
-                        "itemName": "中国风汉服",
-                        "classify": "A-1",  // 所属的类别
-                        "price": 125,
-                        "description": "中国风白菜春夏新款日常，齐胸襦裙套装",
-                        "url": "../assert/img/xxx.png",
-                        "inventory": 1000   //可有可无
-                    },
-                    "status": "done",
-                    "days": 28,
-                    "num": 1
-                },
+                   "itemId": "礼服A-01",
+                   "itemName": "伴娘礼服夏季2022新款",
+                   "classify": "A-1",  // 所属的类别
+                   "price": 250,
+                   "description": "2022最新款，超仙，高级小众",
+                   "url": "../assert/img/xxx.png",
+                   "inventory": 1000   //可有可无
+                 },
+                 "status": "done",
+                 "days": 28,
+                 "num": 1
+                },    // 一个租赁商品相关信息
                 {...}
+              ]
             ]
         }
     ]
-    "status": 200
 }
 ```
 
-> fail:
-
-```
-{
-    "status": 205
-}
-```
 
