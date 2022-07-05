@@ -342,9 +342,6 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 ```
 
 
-
-
-
 ## 租赁商品(直接下单)
 
 **/business/order**
@@ -426,8 +423,15 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 
 ```
 {
-    "uid": "123456",
-    "itemId": "礼服B-01"
+    "code": 200,
+    "msg": 请求成功,
+    "data":[
+      {
+        "uid": "123456",
+        "itemId": "礼服B-01"
+      }
+    ]
+
 }
 ```
 
@@ -452,7 +456,7 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 ```
 
 ## 商品添加购物车
-**/business/cart**
+**/business/{username}/cart/{itemId}**
 
 > method: post
 
@@ -460,20 +464,6 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 ```
 {
   "Authorization": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"
-}
-```
-> requestBody
-
-```
-{
-    "code": 200,
-    "msg": 请求成功
-    "data":[
-        "uid": "12345678",
-        "itemId": "汉服A-01"
-        "num":1
-    ]
- 
 }
 ```
 > response:
@@ -503,10 +493,10 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 ```
 *****
 
-## 取消购物车
-**/business/cart**
+## 修改购物车信息
+**/business/{username}/cart/**
 
-> method: delete
+> method: put
 
 > requestHead:
 ```
@@ -514,17 +504,55 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
   "Authorization": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"
 }
 ```
-> requestBody
-
+> requestBody:
 ```
 {
     "code": 200,
     "msg": 请求成功
     "data":[
-        "uid": "12345678",
-        "itemId": "汉服A-01"
-    ]
- 
+     {
+        "itemId": "1-1",
+        "num":1
+     }
+   ]
+}
+```
+> response:
+>
+> success:
+```
+{
+  "code": 200,
+  "msg": 请求成功
+  "data":[
+    { 
+      "uid":123456
+      "itemId":1-1
+      "timestamp":2022-07-01 20:00:00
+      "price":1
+      "num":1
+    }
+  ]
+}
+```
+> fail
+```
+{
+  "code":999,
+  "msg": 后端错误,操作失败
+}
+```
+*****
+
+## 取消购物车商品
+**/business/{username}/cart/{itemId}**
+
+> method: delete
+
+> requestHead:
+```
+{
+  "Authorization": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"
 }
 ```
 > response:
@@ -544,6 +572,108 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 }
 ```
 *****
+
+## 获取用户购物车
+**/business/{username}/cart/**
+
+> method: get
+
+> requestHead:
+```
+{
+  "Authorization": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"
+}
+```
+> response:
+>
+> success:
+```
+{
+  "code": 200,
+  "msg": 请求成功
+  "data":[
+    { 
+      "uid":123456
+      "itemId":1-1
+      "timestamp":2022-07-01 20:00:00
+      "price":1
+      "num":1
+    }
+  ]
+}
+```
+> fail
+```
+{
+  "code":999,
+  "msg": 后端错误,操作失败
+}
+```
+*****
+
+## 购物车下单
+**/business/{username}/cart/order**
+
+> method: post
+
+> requestHead:
+```
+{
+  "Authorization": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"
+}
+```
+> requestBody:
+```
+{
+    "code": 200,
+    "msg": 请求成功
+    "data":[
+     {
+        "timestamp": "2022-06-30 14:17",
+        "address": "湖南省长沙市岳麓区中南大学南五舍",
+        "itemList": [
+          {
+             "itemId": "礼服B-01",
+             "days": 28,       // 租赁了多少天
+             "num": 1          // 租了多少件
+          },
+          {
+             "itemId": "汉服B-02",
+             "days": 7,
+             "num": 1
+          }
+        ]
+     }
+   ]
+}
+```
+> response:
+>
+> success:
+```
+{
+  "code": 200,
+  "msg": 请求成功
+  "data":[
+    { 
+      "uid":123456
+      "itemId":1-1
+      "timestamp":2022-07-01 20:00:00
+      "price":1
+      "num":1
+    }
+  ]
+}
+```
+> fail
+```
+{
+  "code":999,
+  "msg": 后端错误,操作失败
+}
+```
+*****
+
 
 ## 租赁支付
 **/business/order/pay**
@@ -592,7 +722,7 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 
 ## 查看用户所有订单
 
-**/user/order**
+**/users/{username}/order**
 
 > method: get
 >
@@ -602,20 +732,6 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 {
     "token":
 "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"
-}
-```
-
-> requestBody:
-
-```
-{
-    "code": 200,
-    "msg": 请求成功
-    "data":[
-     {
-       "uid": "123456"
-     }
-    ]
 }
 ```
 
@@ -668,5 +784,6 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
     ]
 }
 ```
+
 
 
