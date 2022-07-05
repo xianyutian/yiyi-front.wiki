@@ -577,7 +577,7 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
   "Authorization": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"
 }
 ```
-> response:
+> responseBody:
 >
 > success:
 ```
@@ -635,8 +635,7 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
         ]
 }
 ```
-> response:
->
+> responseBody:
 > success:
 ```
 {
@@ -719,6 +718,7 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 ```
 
 > responseBody:
+> success:
 
 ```
 {
@@ -765,6 +765,14 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
             ]
         }
     ]
+}
+```
+> fail:
+
+```
+{
+    "code":205,
+    "msg": 用户订单为空
 }
 ```
 
