@@ -778,6 +778,88 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 }
 ```
 
+
+## 更新订单信息
+
+**/users/order**
+
+> method: put
+>
+> requestHead:
+
+```
+{
+    "Authorization":
+"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"
+}
+```
+> requestBody:
+```
+{
+  "uid": "12345678",
+  "itemId":1-1,
+  "address":湖南省,
+  "num":1,
+  "days":10
+}
+```
+> responseBody:
+>
+> success:
+
+```
+{
+    "code": 200,
+    "msg": 请求成功,
+}
+```
+> fail:
+```
+{
+    "code":999,
+    "msg": 后端错误,操作失败
+}
+```
+
+## 取消订单
+
+**/users/order/{orderId}**
+
+> method: delete
+>
+> requestHead:
+
+```
+{
+    "Authorization":
+"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"
+}
+```
+> requestBody:
+```
+{
+  "uid": "12345678",
+  "orderId":123
+}
+```
+> responseBody:
+>
+> success:
+
+```
+{
+    "code": 200,
+    "msg": 请求成功,
+}
+```
+> fail:
+```
+{
+    "code":999,
+    "msg": 后端错误,操作失败
+}
+```
+
 ## 查看用户所有订单
 
 **/users/order**
