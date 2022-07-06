@@ -574,16 +574,6 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 {
   "code": 200,
   "msg": 请求成功
-  "data":[
-    { 
-      "uid":123456
-      "itemId":1-1
-      "timestamp":2022-07-01 20:00:00
-      "price":1
-      "num":1
-      "days":10
-    }
-  ]
 }
 ```
 > fail
@@ -621,16 +611,6 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 {
   "code": 200,
   "msg": 请求成功
-  "data":[
-    { 
-      "uid":123456
-      "itemId":1-1
-      "timestamp":2022-07-01 20:00:00
-      "price":1
-      "num":1
-      "days":10
-    }
-  ]
 }
 ```
 > fail
