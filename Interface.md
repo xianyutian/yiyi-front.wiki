@@ -779,9 +779,9 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 ```
 
 
-## 更新订单信息
+## 支付前更新订单信息
 
-**/order**
+**/order/{orderId}**
 
 > method: put
 >
