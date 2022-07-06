@@ -781,7 +781,7 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 
 ## 更新订单信息
 
-**/users/order**
+**/order**
 
 > method: put
 >
@@ -823,7 +823,7 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 
 ## 取消订单
 
-**/users/order/{orderId}**
+**/order/{orderId}**
 
 > method: delete
 >
@@ -862,7 +862,7 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 
 ## 查看用户所有订单
 
-**/users/order**
+**/order**
 
 > method: get
 >
