@@ -740,7 +740,7 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 
 
 ## 租赁支付
-**/business/order/pay**
+**/business/order/{orderId}/pay**
 > method: post
 >
 > requestHead:
