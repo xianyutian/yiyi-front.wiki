@@ -235,7 +235,8 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
       "price": 125,
       "description": "中国风白菜春夏新款日常，齐胸襦裙套装",
       "url": "../assert/img/xxx.png",
-      "inventory": 1000   
+      "inventory": 1000,
+      "sales": 256
     },
     {
       "itemId": "礼服A-01",
@@ -244,7 +245,8 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
       "price": "250",
       "description": "2022最新款，超仙，高级小众",
       "url": "../assert/img/xxx.png",
-      "inventory": 1000 
+      "inventory": 1000,
+      "sales": 256 
     }
   ]
 }
@@ -320,10 +322,56 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
         "price": xxx,
         "description": xxx,
         "url": xxx,
-        "inventory": xxx
+        "inventory": xxx,
+        "sales": xxx
    }
 }
 ```
+***
+
+## 获取销量排行前十的热销商品
+
+**/items/hotItems**
+
+> method: get
+
+> requestHead:
+```
+{
+  "Authorization": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"
+}
+```
+> response:
+```
+{
+  "code":200,
+  "msg": 请求成功,
+  "data": [
+    {
+      "itemId": "汉服A-01",
+      "itemName": "中国风汉服",
+      "classify": "A-1",  // 所属的类别
+      "price": 125,
+      "description": "中国风白菜春夏新款日常，齐胸襦裙套装",
+      "url": "../assert/img/xxx.png",
+      "inventory": 1000,
+      "sales": 256   
+    },
+    {
+      "itemId": "礼服A-01",
+      "itemName": "伴娘礼服夏季2022新款",
+      "classify": "A-1",  // 所属的类别
+      "price": "250",
+      "description": "2022最新款，超仙，高级小众",
+      "url": "../assert/img/xxx.png",
+      "inventory": 1000,
+      "sales": 250 
+    },
+    ......
+  ]
+}
+```
+
 
 ***
 
@@ -430,7 +478,8 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
       "price": 125,
       "description": "中国风白菜春夏新款日常，齐胸襦裙套装",
       "url": "../assert/img/xxx.png",
-      "inventory": 1000   
+      "inventory": 1000,
+      "sales": 256   
     },
     {
       "itemId": "礼服A-01",
@@ -439,7 +488,8 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
       "price": "250",
       "description": "2022最新款，超仙，高级小众",
       "url": "../assert/img/xxx.png",
-      "inventory": 1000 
+      "inventory": 1000,
+      "sales": 256 
     }
   ]
 }
