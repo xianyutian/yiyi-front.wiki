@@ -372,6 +372,93 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 }
 ```
 
+***
+
+## 获得推荐给用户的商品
+
+**/items/user/{uid}
+
+> method: get
+
+> requestHead:
+```
+{
+  "Authorization": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"
+}
+```
+
+> response:
+```
+{
+    "code": 200,
+    "msg": "请求成功, 后端已处理",
+    "data": [
+        {
+            "itemId": "2-17",
+            "classify": "2-4",
+            "itemName": "牛仔短裤女士",
+            "price": 52.0,
+            "url": "https://gd1.alicdn.com/imgextra/i4/1043923750/O1CN01L00kIf1dZXzw830IR_!!1043923750.jpg_400x400.jpg",
+            "inventory": 1000,
+            "sales": 109
+        },
+        {
+            "itemId": "3-4",
+            "classify": "3-2",
+            "itemName": "篮球短裤男士",
+            "price": 88.0,
+            "url": "https://img.alicdn.com/imgextra/https://img.alicdn.com/imgextra/i1/3293576715/O1CN01WvqTSN1zTWLPpgF9i_!!3293576715.jpg_430x430q90.jpg",
+            "inventory": 1000,
+            "sales": 146
+        },
+        {
+            "itemId": "3-1",
+            "classify": "3-1",
+            "itemName": "花花公子冰丝裤",
+            "price": 100.0,
+            "url": "https://img.alicdn.com/imgextra/https://img.alicdn.com/imgextra/i4/2057500938/O1CN01pJKr3m1IneGdbesg4_!!2057500938.jpg_430x430q90.jpg",
+            "inventory": 1000,
+            "sales": 152
+        },
+        {
+            "itemId": "4-2",
+            "classify": "C-2",
+            "itemName": "春季美式卫衣",
+            "price": 148.0,
+            "url": "https://gd3.alicdn.com/imgextra/i3/550707339/O1CN01bGIlFg245JURzP3FS_!!550707339.jpg_400x400.jpg",
+            "inventory": 1000,
+            "sales": 15
+        },
+        {
+            "itemId": "2-18",
+            "classify": "2-4",
+            "itemName": "休闲短裤女士",
+            "price": 55.0,
+            "url": "https://gd4.alicdn.com/imgextra/i4/793128737/O1CN01HCSvFw2EPbBDu9xNn_!!793128737.jpg_400x400.jpg",
+            "inventory": 1000,
+            "sales": 151
+        },
+        {
+            "itemId": "4-11",
+            "classify": "D-2",
+            "itemName": "冬季毛衣",
+            "price": 216.0,
+            "url": "https://gd4.alicdn.com/imgextra/i1/2211915704732/O1CN01pS0i8B1kpIt2S3PqR_!!2211915704732.jpg_400x400.jpg",
+            "inventory": 1000,
+            "sales": 166
+        },
+        {
+            "itemId": "3-6",
+            "classify": "3-2",
+            "itemName": "华夫格七分裤男士",
+            "price": 68.0,
+            "url": "https://img.alicdn.com/imgextra/i2/2206683941668/O1CN01ugqTD91OBzNy3KqYF_!!2206683941668.jpg_430x430q90.jpg",
+            "inventory": 1000,
+            "sales": 225
+        }
+    ]
+}
+```
 
 ***
 
