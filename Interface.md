@@ -376,7 +376,7 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 
 ## 获得推荐给用户的商品
 
-**/items/user/{uid}
+**/items/user/{uid}**
 
 > method: get
 
