@@ -566,7 +566,8 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
       "description": "中国风白菜春夏新款日常，齐胸襦裙套装",
       "url": "../assert/img/xxx.png",
       "inventory": 1000,
-      "sales": 256   
+      "sales": 256,
+      "timestamp": "2022-07-05 02:55:02"   
     },
     {
       "itemId": "礼服A-01",
@@ -576,7 +577,8 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
       "description": "2022最新款，超仙，高级小众",
       "url": "../assert/img/xxx.png",
       "inventory": 1000,
-      "sales": 256 
+      "sales": 256,
+      "timestamp": "2022-07-05 02:55:00" 
     }
   ]
 }
