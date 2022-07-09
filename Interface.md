@@ -413,6 +413,7 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 ```
 {
   "Authorization": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"
+  ps: 这个token可以不带，依然可以请求商品信息；携带了token说明已经登录，后端会记录用户浏览行为信息；若没有携带则不会记录浏览行为信息
 }
 ```
 > response:
