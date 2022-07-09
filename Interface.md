@@ -251,6 +251,111 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
   ]
 }
 ```
+***
+
+## 获得所有商品大类
+
+**/items/categories**
+
+> method: get
+
+> response:
+```
+{
+    "code": 200,
+    "msg": "请求成功, 后端已处理",
+    "data": [
+        {
+            "classify": "1-1",
+            "description": "T-shirt"
+        },
+        {
+            "classify": "2-1",
+            "description": "裙子"
+        },
+        {
+            "classify": "2-2",
+            "description": "女士衬衫"
+        },
+        {
+            "classify": "2-3",
+            "description": "女士长裤"
+        },
+        {
+            "classify": "2-4",
+            "description": "女士短裤"
+        },
+        {
+            "classify": "3-1",
+            "description": "男士长裤"
+        },
+        {
+            "classify": "3-2",
+            "description": "男士短裤"
+        },
+        {
+            "classify": "3-3",
+            "description": "男士衬衫"
+        },
+        {
+            "classify": "A-1",
+            "description": "礼服"
+        },
+        {
+            "classify": "A-2",
+            "description": "西装"
+        },
+        {
+            "classify": "C-1",
+            "description": "外套"
+        },
+        {
+            "classify": "C-2",
+            "description": "卫衣"
+        },
+        {
+            "classify": "C-3",
+            "description": "套装"
+        },
+        {
+            "classify": "D-1",
+            "description": "羽绒服"
+        },
+        {
+            "classify": "D-2",
+            "description": "毛衣"
+        },
+        {
+            "classify": "D-3",
+            "description": "针织衫"
+        },
+        {
+            "classify": "Q-1",
+            "description": "风衣"
+        },
+        {
+            "classify": "Q-2",
+            "description": "毛呢大衣"
+        },
+        {
+            "classify": "Q-3",
+            "description": "夹克"
+        },
+        {
+            "classify": "X-1",
+            "description": "防晒衣"
+        },
+        {
+            "classify": "X-2",
+            "description": "短袖"
+        },
+        {
+            "classify": "X-3",
+            "description": "短裤"
+        }
+    ]
+}
+```
 
 ***
 
