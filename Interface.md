@@ -362,7 +362,7 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 
 ## 分类索引(一个大类下面有很多商品)
 
-**/items/{classify}**
+**/items/classify/{classify}**
 
 > method: get
 
@@ -441,12 +441,6 @@ uid建议前端存起来，比如使用vuex或者原生sessionStorge等，后面
 
 > method: get
 
-> requestHead:
-```
-{
-  "Authorization": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"
-}
-```
 > response:
 ```
 {
